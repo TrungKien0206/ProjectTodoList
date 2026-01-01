@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+    <div id="main">
+        <div class="header">
+            <h1>To Do List</h1>
+            <ul class="header__navigation">
+                <li class="nav__list checked" data-filter="all">All</li>
+                <li class="nav__list" data-filter="done">Done</li>
+                <li class="nav__list" data-filter="undone">Undone</li>
+            </ul>
+        </div>
+
+        <div class="stats" id="statsBar">Completed: 0/0 (0%)</div>
+
+        <div class="search-container" style="margin-bottom: 20px;">
+            <input type="text" id="searchBar" placeholder=" Search tasks...">
+        </div>
+
+        <div class="AddTask">
+            <div class="input-group">
+                <input type="text" id="inputField" placeholder="Enter task name...">
+                <input type="date" id="dateInput" title="Deadline">
+            </div>
+            <div class="action-group">
+                <select id="prioritySelect" class="priority-select">
+                    <option value="normal">Normal</option>
+                    <option value="important">Important</option>
+                    <option value="urgent">Urgent</option>
+                </select>
+                <button class="btn btn-add" id="addBtn">ADD</button>
+            </div>
+        </div>
+
+        <div class="container__area" id="taskContainer"></div>
+    </div>
+    <div id="toast"></div>
+
+    <script src="./assets/script.js"></script>
+</body>
+</html>

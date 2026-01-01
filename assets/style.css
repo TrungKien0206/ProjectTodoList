@@ -1,0 +1,226 @@
+:root {
+    --primary: #6366f1;
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
+    --green: #10b981;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+    --border: #334155;
+}
+
+* { 
+    font-family: 'Inter', sans-serif; 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+    min-height: 100vh;
+}
+
+#main { 
+    width: 100%; 
+    max-width: 500px; 
+    padding: 20px; 
+}
+
+/* Header & Navigation */
+.header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 25px; 
+}
+
+.header h1 { font-size: 1.5rem; }
+
+.header__navigation { 
+    display: flex; 
+    list-style: none; 
+    gap: 8px; 
+}
+
+.nav__list {
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.nav__list.checked { 
+    background: var(--primary); 
+    color: white; 
+}
+
+/* Stats Bar */
+.stats {
+    background: var(--bg-card);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    text-align: center;
+    border: 1px solid var(--border);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* Search Box */
+.search-container input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--bg-card);
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-container input:focus { border-color: var(--primary); }
+
+/* Add Task Area */
+.AddTask {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.input-group, .action-group {
+    display: flex;
+    gap: 10px;
+}
+
+.input-group input, .priority-select {
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--bg-card);
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+#inputField { flex: 2; }
+#dateInput { flex: 1; color-scheme: dark; font-size: 0.8rem; }
+
+.priority-select { flex: 1; cursor: pointer; }
+
+.input-group input:focus, .priority-select:focus { 
+    border-color: var(--primary); 
+}
+
+.btn-add {
+    flex: 1;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    background: var(--primary);
+    color: white;
+    transition: 0.3s;
+}
+
+.btn-add:hover { filter: brightness(1.2); }
+
+/* Task Items */
+.listTask {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-card);
+    padding: 15px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    border-left: 6px solid var(--primary);
+    transition: all 0.3s ease;
+}
+
+.listTask:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    cursor: pointer;
+}
+
+.listTask .content { font-weight: 500; }
+
+.task-date {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.task-date.overdue { 
+    color: var(--red); 
+    font-weight: 700; 
+}
+
+/* Task States & Priorities */
+.listTask.listDone { 
+    border-left-color: var(--green) !important; 
+    opacity: 0.5; 
+}
+
+.listDone .content { text-decoration: line-through; }
+
+.priority-urgent { border-left-color: var(--red) !important; }
+.priority-important { border-left-color: var(--yellow) !important; }
+.priority-normal { border-left-color: var(--primary) !important; }
+
+/* Action Buttons in Task */
+.adjustTask { display: flex; gap: 5px; }
+
+.adjustTask i {
+    padding: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    border-radius: 8px;
+}
+
+.adjustTask i:hover { background: rgba(255, 255, 255, 0.1); }
+.adjustTask .remove { color: var(--red); }
+.adjustTask .edit { color: var(--green); }
+
+/* Toast Notification */
+#toast { position: fixed; top: 20px; right: 20px; z-index: 1000; }
+
+.toast {
+    padding: 16px 24px;
+    border-radius: 12px;
+    color: white;
+    margin-bottom: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    font-weight: 600;
+    animation: slideIn 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+.toast--Success { background: var(--green); }
+.toast--Error { background: var(--red); }
+
+@keyframes slideIn {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
