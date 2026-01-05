@@ -224,3 +224,9 @@ body {
     from { transform: translateX(120%); opacity: 0; }
     to { transform: translateX(0); opacity: 1; }
 }
+.student-info {
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-dim);
+    margin-bottom: 15px;
+}

@@ -5,7 +5,6 @@ FROM nginx:alpine
 RUN rm -rf /usr/share/nginx/html/*
 
 # Bước 3: Copy toàn bộ code của bạn vào thư mục chạy của Nginx
-# Lưu ý: Chúng ta copy file index.html và thư mục assets
 COPY index.html /usr/share/nginx/html/
 COPY assets/ /usr/share/nginx/html/assets/
 
