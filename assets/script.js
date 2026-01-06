@@ -160,4 +160,45 @@ function showToast(msg, type) {
     }, 2000);
 }
 
+// Thêm vào cuối file script.js
+
+let googleMap;
+const mapBtn = document.getElementById('toggleMapBtn');
+const mapDiv = document.getElementById('map');
+
+// Hàm khởi tạo bản đồ (được gọi bởi callback trong URL script)
+function initMap() {
+    const defaultLocation = { lat: 10.762622, lng: 106.660172 }; // Tọa độ mặc định (VD: TP.HCM)
+    
+    googleMap = new google.maps.Map(mapDiv, {
+        center: defaultLocation,
+        zoom: 14,
+        styles: [ /* Bạn có thể thêm Map Style "Dark Mode" ở đây nếu muốn đồng bộ với web */ ]
+    });
+
+    new google.maps.Marker({
+        position: defaultLocation,
+        map: googleMap,
+        title: "Vị trí của tôi"
+    });
+}
+
+// Xử lý nút bấm ẩn/hiện map
+mapBtn.onclick = () => {
+    if (mapDiv.style.display === 'none') {
+        mapDiv.style.display = 'block';
+        mapBtn.innerHTML = '<i class="fa-solid fa-xmark"></i> CLOSE MAP';
+        mapBtn.style.background = 'var(--red)';
+        
+        // Cần resize lại map khi hiển thị từ trạng thái ẩn
+        if (googleMap) {
+            google.maps.event.trigger(googleMap, "resize");
+        }
+    } else {
+        mapDiv.style.display = 'none';
+        mapBtn.innerHTML = '<i class="fa-solid fa-location-dot"></i> OPEN GOOGLE MAP';
+        mapBtn.style.background = '#4285F4';
+    }
+};
+
 render();
